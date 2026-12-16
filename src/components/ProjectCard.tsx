@@ -39,9 +39,10 @@ export default function ProjectCard({ project }: { project: Project }) {
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={project.title + " on GitHub (opens in a new tab)"}
+              aria-label={`${project.title} on GitHub${project.githubPrivate ? " (private repository)" : ""} (opens in a new tab)`}
             >
-              GitHub <span aria-hidden="true">↗</span>
+              GitHub{project.githubPrivate && " (private)"}{" "}
+              <span aria-hidden="true">↗</span>
             </a>
           )}
         </div>

@@ -40,8 +40,8 @@ export function JourneyList() {
               <Image
                 src={entry.image.src}
                 alt={entry.image.alt}
-                width={64}
-                height={64}
+                width={entry.image.width ?? 64}
+                height={entry.image.height ?? 64}
                 sizes="(max-width: 600px) 48px, 64px"
               />
             </div>

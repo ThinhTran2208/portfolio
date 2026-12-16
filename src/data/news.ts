@@ -1,14 +1,29 @@
+import { invigilatorAssignment, invigilatorAssignmentPeriod } from "./projects";
+
+const { duration: invigilatorAssignmentDuration, ...invigilatorAssignmentDates } =
+  invigilatorAssignmentPeriod;
+
 export type NewsEntry = {
   startDate: string;
+  endDate?: string;
   dateLabel: string;
   period: string;
   title: string;
   href?: string;
-  image?: { src: string; alt: string };
+  image?: { src: string; alt: string; width?: number; height?: number };
   details: string[];
 };
 
 export const newsEntries: NewsEntry[] = [
+  {
+    ...invigilatorAssignmentDates,
+    title: invigilatorAssignment.title,
+    href: `/projects/${invigilatorAssignment.slug}`,
+    image: invigilatorAssignment.image,
+    details: [
+      `Completed the CO2011 Mathematical Modeling team project at HCMUT after ${invigilatorAssignmentDuration}.`,
+    ],
+  },
   {
     startDate: "2026-11-05",
     dateLabel: "Nov 2026",
@@ -56,7 +71,7 @@ export const newsEntries: NewsEntry[] = [
   },
 ];
 
-// Sort recorded dates without inferring completion or current status.
+// Use the recorded completion date for finished projects that provide one.
 export const journeyEntries = [...newsEntries].sort((a, b) =>
-  b.startDate.localeCompare(a.startDate),
+  (b.endDate ?? b.startDate).localeCompare(a.endDate ?? a.startDate),
 );

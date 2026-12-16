@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import SiteShell from "@/components/SiteShell";
@@ -32,6 +33,7 @@ export default async function ProjectPage({
   const project = projects.find((item) => item.slug === slug);
   if (!project) notFound();
   const snapshot = project.readme;
+  const { caseStudy, image } = project;
 
   const content = project.readme
     ? await readFile(
@@ -62,11 +64,42 @@ export default async function ProjectPage({
             target="_blank"
             rel="noopener noreferrer"
           >
-            View on GitHub <span aria-hidden="true">↗</span>
+            View on GitHub{project.githubPrivate && " (private repository)"}{" "}
+            <span aria-hidden="true">↗</span>
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         )}
       </header>
+      {caseStudy && (
+        <div className="project-case-study">
+          <dl className="project-facts">
+            {caseStudy.facts.map(({ label, value }) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+          {image && (
+            <figure className="project-cover">
+              <Image
+                src={image.src}
+                alt={image.alt}
+                width={image.width ?? 300}
+                height={image.height ?? 180}
+                sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 832px) calc(100vw - 64px), 768px"
+              />
+              <figcaption>{caseStudy.imageCaption}</figcaption>
+            </figure>
+          )}
+          {caseStudy.sections.map(({ title, body }) => (
+            <section key={title}>
+              <h2>{title}</h2>
+              <p>{body}</p>
+            </section>
+          ))}
+        </div>
+      )}
       {content && snapshot && (
         <>
           <div className="readme-meta">
