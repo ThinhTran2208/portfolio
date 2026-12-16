@@ -3,6 +3,15 @@ import { invigilatorAssignment, invigilatorAssignmentPeriod } from "./projects";
 const { duration: invigilatorAssignmentDuration, ...invigilatorAssignmentDates } =
   invigilatorAssignmentPeriod;
 
+const hcmutLogo = {
+  src: "/journey/hcmut-logo.png",
+  alt: "Ho Chi Minh City University of Technology logo",
+};
+const mliotLogo = {
+  src: "/journey/mliot-logo.png",
+  alt: "HCMUT EE Machine Learning & IoT Lab logo",
+};
+
 export type NewsEntry = {
   startDate: string;
   endDate?: string;
@@ -19,7 +28,7 @@ export const newsEntries: NewsEntry[] = [
     ...invigilatorAssignmentDates,
     title: invigilatorAssignment.title,
     href: `/projects/${invigilatorAssignment.slug}`,
-    image: invigilatorAssignment.image,
+    image: hcmutLogo,
     details: [
       `Completed the CO2011 Mathematical Modeling team project at HCMUT after ${invigilatorAssignmentDuration}.`,
     ],
@@ -30,6 +39,12 @@ export const newsEntries: NewsEntry[] = [
     period: "November 2026",
     title: "autonomous-ml-toolkit",
     href: "/projects/autonomous-ml-toolkit",
+    image: {
+      src: "/journey/autonomous-ml-toolkit.jpg",
+      alt: "Personal project portrait",
+      width: 94,
+      height: 110,
+    },
     details: [
       "A YAML-driven toolkit for tabular classification and regression experiments, with scikit-learn pipelines, training-only cross-validation, MLflow tracking, and Markdown reports.",
     ],
@@ -40,6 +55,7 @@ export const newsEntries: NewsEntry[] = [
     period: "01/08/2026 — 01/09/2026",
     title: "outfit-compatibility-system",
     href: "/projects/ai-fashion-assistant",
+    image: mliotLogo,
     details: ["Started the outfit-compatibility-system project."],
   },
   {
@@ -47,10 +63,7 @@ export const newsEntries: NewsEntry[] = [
     dateLabel: "Jul – Sep 2026",
     period: "01/07/2026 — 01/09/2026",
     title: "Machine Learning course",
-    image: {
-      src: "/journey/mliot-logo.png",
-      alt: "HCMUT EE Machine Learning & IoT Lab logo",
-    },
+    image: mliotLogo,
     details: [
       "Joined the Machine Learning course at HCMUT EE Machine Learning & IoT Lab.",
     ],
@@ -60,10 +73,7 @@ export const newsEntries: NewsEntry[] = [
     dateLabel: "Sep 2025 – Jun 2026",
     period: "01/09/2025 — 01/06/2026",
     title: "Computer Science at HCMUT",
-    image: {
-      src: "/journey/hcmut-logo.png",
-      alt: "Ho Chi Minh City University of Technology logo",
-    },
+    image: hcmutLogo,
     details: [
       "Started studying Computer Science at HCMUT.",
       "Achieved a 4.0 GPA in both semesters.",

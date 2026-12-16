@@ -14,6 +14,7 @@ export type Project = {
   readme?: ReadmeSnapshot;
   caseStudy?: {
     imageCaption: string;
+    driveVideoId?: string;
     facts: { label: string; value: string }[];
     sections: { title: string; body: string }[];
   };
@@ -44,6 +45,7 @@ export const invigilatorAssignment = {
   },
   caseStudy: {
     imageCaption: "Opening slide from the team’s presentation video at 00:05.",
+    driveVideoId: "1Ekdtb2oEqVqK5rv_8szGMlQmj8OkqZ73",
     facts: [
       {
         label: "Course",

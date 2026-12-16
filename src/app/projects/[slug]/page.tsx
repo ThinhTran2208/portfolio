@@ -34,6 +34,9 @@ export default async function ProjectPage({
   if (!project) notFound();
   const snapshot = project.readme;
   const { caseStudy, image } = project;
+  const presentationUrl = caseStudy?.driveVideoId
+    ? `https://drive.google.com/file/d/${caseStudy.driveVideoId}`
+    : null;
 
   const content = project.readme
     ? await readFile(
@@ -91,6 +94,27 @@ export default async function ProjectPage({
               />
               <figcaption>{caseStudy.imageCaption}</figcaption>
             </figure>
+          )}
+          {presentationUrl && (
+            <section className="project-video">
+              <h2>Presentation video</h2>
+              <iframe
+                src={`${presentationUrl}/preview`}
+                title={`${project.title} presentation`}
+                loading="lazy"
+                allow="autoplay; fullscreen"
+                allowFullScreen
+              />
+              <a
+                className="small"
+                href={`${presentationUrl}/view`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open in Google Drive <span aria-hidden="true">↗</span>
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </section>
           )}
           {caseStudy.sections.map(({ title, body }) => (
             <section key={title}>
